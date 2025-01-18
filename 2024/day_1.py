@@ -1,6 +1,3 @@
-import os
-
-
 def load_data(file):
     with open(f'input/{file}.txt') as f:
         data = f.read().split('\n')
