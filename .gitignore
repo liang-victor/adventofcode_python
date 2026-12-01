@@ -1,2 +1,8 @@
 .pytest_cache
 __pycache__
+.env
+.venv/
+venv/
+
+# Advent of Code asks that puzzle inputs not be published
+**/input/
