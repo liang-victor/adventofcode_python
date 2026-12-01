@@ -1,5 +1,6 @@
 """Advent of Code $year, day $day: https://adventofcode.com/$year/day/$day"""
 
+import argparse
 from pathlib import Path
 
 INPUT_DIR = Path(__file__).parent / "input"
@@ -24,7 +25,12 @@ def solve_p2(data):
 
 
 if __name__ == "__main__":
-    for name in ("day_${day}_example", "day_$day"):
+    inputs = {"sample": "day_${day}_example", "real": "day_$day"}
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input", nargs="?", choices=inputs, help="default: both")
+    choice = parser.parse_args().input
+
+    for name in [inputs[choice]] if choice else inputs.values():
         path = INPUT_DIR / f"{name}.txt"
         data = load_data(name) if path.exists() else ""
         if not data:

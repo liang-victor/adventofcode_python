@@ -30,7 +30,9 @@ This creates the following, without overwriting existing files:
 
 ## Solving
 
-    uv run YEAR/day_N.py
+    uv run YEAR/day_N.py           # sample, then real input
+    uv run YEAR/day_N.py sample
+    uv run YEAR/day_N.py real
     uv run pytest YEAR/tests/test_YEAR_day_N.py
 
 Tests are skipped until you add the sample input and set `EXPECTED_P1` /
