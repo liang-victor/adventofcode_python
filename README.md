@@ -35,6 +35,11 @@ This creates the following, without overwriting existing files:
     uv run YEAR/day_N.py real
     uv run pytest YEAR/tests/test_YEAR_day_N.py
 
+A solution defines `solve_p1` / `solve_p2` and ends with
+`aoc.run(__file__, solve_p1, solve_p2)`. The shared `aoc` package handles the
+command line and finds `input/day_N.txt` and `input/day_N_example.txt` next to
+the file. `uv sync` installs it, so any year folder can import it.
+
 Tests are skipped until you add the sample input and set `EXPECTED_P1` /
 `EXPECTED_P2`.
 

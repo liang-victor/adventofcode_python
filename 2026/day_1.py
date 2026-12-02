@@ -1,14 +1,8 @@
 """Advent of Code 2026, day 1: https://adventofcode.com/2026/day/1"""
 
-import argparse
-from pathlib import Path
 from collections import Counter
 
-INPUT_DIR = Path(__file__).parent / "input"
-
-
-def load_data(name):
-    return (INPUT_DIR / f"{name}.txt").read_text().rstrip("\n")
+import aoc
 
 
 def parse(data):
@@ -33,16 +27,4 @@ def solve_p2(data):
 
 
 if __name__ == "__main__":
-    inputs = {"sample": "day_1_example", "real": "day_1"}
-    parser = argparse.ArgumentParser()
-    parser.add_argument("input", nargs="?", choices=inputs, help="default: both")
-    choice = parser.parse_args().input
-
-    for name in [inputs[choice]] if choice else inputs.values():
-        path = INPUT_DIR / f"{name}.txt"
-        data = load_data(name) if path.exists() else ""
-        if not data:
-            print(f"{name}: missing or empty, skipping")
-            continue
-        print(f"{name} part 1: {solve_p1(data)}")
-        print(f"{name} part 2: {solve_p2(data)}")
+    aoc.run(__file__, solve_p1, solve_p2)

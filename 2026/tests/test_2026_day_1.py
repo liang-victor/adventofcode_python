@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+import aoc
+
 # Load by path: every year has its own day_1.py, so a plain import is ambiguous.
 _spec = spec_from_file_location(
     "solution_2026_day_1", Path(__file__).parents[1] / "day_1.py"
@@ -16,7 +18,7 @@ EXPECTED_P2 = None
 
 
 def check(solve, expected):
-    data = solution.load_data("day_1_example")
+    data = aoc.load_input(solution.__file__, "sample")
     if expected is None or not data:
         pytest.skip("add the example input and expected answer")
     assert solve(data) == expected
